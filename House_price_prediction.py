@@ -6,18 +6,18 @@ from sklearn.metrics import mean_squared_error, mean_absolute_error
 
 # read the csv
 df = pd.read_csv("USA_Housing.csv", encoding = 'utf-8', delimiter=",")
-# print(df.head)
+print(df.head)
 
 # cleaning the data
-# print(df.isnull().sum())
+print(df.isnull().sum())
 
 
 # droping the adress column (not useful for model)
 df = df.drop(['Address'],  axis=1)
-# print(df.columns)
+print(df.columns)
 
 # check for any duplicate items 
-# print(df.duplicated().sum())
+print(df.duplicated().sum())
 
 # checking the datatypes
 print(df.dtypes)
@@ -28,6 +28,7 @@ y = df['Price']
 
 # spliting into  training and testing data
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
 
 # traning the model by linear regression model
 model = LinearRegression()
